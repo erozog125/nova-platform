@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tipografías */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap");
+
+/* =========================
+   BASE
+========================= */
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+
+    background-image:
+      radial-gradient(circle at top left, rgba(143, 87, 194, 0.06), transparent 28%),
+      radial-gradient(circle at bottom right, rgba(45, 163, 174, 0.05), transparent 24%);
+  }
+
+  .dark body {
+    @apply bg-surface-dark text-ink-inverse;
+
+    background-image:
+      radial-gradient(circle at top left, rgba(143, 87, 194, 0.12), transparent 28%),
+      radial-gradient(circle at bottom right, rgba(45, 163, 174, 0.10), transparent 24%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-brand-800;
+  }
+
+  .dark h1,
+  .dark h2,
+  .dark h3,
+  .dark h4 {
+    @apply text-brand-100;
+  }
+
+  p {
+    @apply text-ink-soft leading-7;
+  }
+
+  .dark p {
+    @apply text-white/75;
+  }
+
+  ::selection {
+    background: rgba(143, 87, 194, 0.22);
+  }
+}
+
+/* =========================
+   COMPONENTES
+========================= */
+@layer components {
+  /* Layout */
+  .container-nova {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-space {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+
+  /* =========================
+     CARDS (FIXED)
+  ========================= */
+  .card-nova {
+    @apply rounded-[28px] border bg-white shadow-soft backdrop-blur-sm;
+    border-color: rgba(220, 200, 240, 0.8);
+  }
+
+  .dark .card-nova {
+    @apply bg-white/5;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  /* =========================
+     BOTONES
+  ========================= */
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold text-white transition duration-200;
+    background-color: #8f57c2;
+    box-shadow: 0 18px 45px rgba(143, 87, 194, 0.16);
+  }
+
+  .btn-primary:hover {
+    background-color: #7d48ae;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition duration-200;
+    background-color: white;
+    color: #68398f;
+    border: 1px solid rgba(220, 200, 240, 1);
+  }
+
+  .btn-secondary:hover {
+    background-color: #f7f2fb;
+  }
+
+  .dark .btn-secondary {
+    @apply bg-white/5 text-white;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  /* =========================
+     EYEBROW
+  ========================= */
+  .eyebrow {
+    @apply mb-3 inline-flex rounded-full px-4 py-1 text-xs font-semibold uppercase tracking-[0.22em];
+    background-color: #effbfb;
+    color: #1f6e78;
+    border: 1px solid rgba(179, 231, 234, 1);
+  }
+
+  .dark .eyebrow {
+    background-color: rgba(45, 163, 174, 0.1);
+    color: #7fd2d8;
+    border: 1px solid rgba(45, 163, 174, 0.2);
+  }
+
+  /* =========================
+     INPUTS
+  ========================= */
+  .input-nova {
+    @apply w-full rounded-2xl px-4 py-3 text-sm outline-none transition;
+    background-color: white;
+    color: #2f2638;
+    border: 1px solid rgba(220, 200, 240, 1);
+  }
+
+  .input-nova::placeholder {
+    color: rgba(95, 87, 104, 0.6);
+  }
+
+  .input-nova:focus {
+    border-color: #aa7bd3;
+    box-shadow: 0 0 0 2px rgba(143, 87, 194, 0.15);
+  }
+
+  .dark .input-nova {
+    @apply bg-white/5 text-white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .dark .input-nova::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  /* =========================
+     TEXTOS DE SECCIÓN
+  ========================= */
+  .section-title {
+    @apply max-w-3xl text-4xl leading-tight sm:text-5xl;
+  }
+
+  .section-copy {
+    @apply mt-4 max-w-2xl text-base sm:text-lg;
+  }
+}
